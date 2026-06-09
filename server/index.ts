@@ -5,7 +5,8 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { createConnection } from "mysql2";
 
-dotenv.config();
+dotenv.config({ path: ".env.example" });
+dotenv.config({ path: ".env", override: true });
 
 const app = express();
 const port = 3001;
